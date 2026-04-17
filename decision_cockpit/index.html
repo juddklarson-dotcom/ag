@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Cockpit</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Permaculture Robot Knowledge Interface</p>
+        <h1>Decision Cockpit</h1>
+        <p class="hero-copy">
+          Shape a mission, stress the assumptions, and let the knowledge store recommend
+          the right robot family with traceable consequences.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <div id="loadStatus" class="status-pill">Loading knowledge export…</div>
+        <button id="resetStateButton" class="ghost-button" type="button">Reset scenario</button>
+        <button id="shareStateButton" class="ghost-button" type="button">Copy share link</button>
+        <label class="file-button" for="dataFileInput">Load JSON export</label>
+        <input id="dataFileInput" type="file" accept=".json,application/json">
+      </div>
+    </header>
+
+    <main class="cockpit-grid">
+      <section class="panel panel-builder">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Panel 1</p>
+            <h2>Profile Builder</h2>
+          </div>
+          <p class="panel-copy">
+            Choose the mission envelope. Use presets for fast entry, then bend the scenario with
+            assumption controls and strategic sliders.
+          </p>
+        </div>
+
+        <div class="subpanel">
+          <div class="subpanel-header">
+            <h3>Scenario Presets</h3>
+            <p>Start from a usage profile and then mutate it.</p>
+          </div>
+          <div id="presetGrid" class="preset-grid"></div>
+        </div>
+
+        <div class="subpanel">
+          <div class="subpanel-header">
+            <h3>Assumption Controls</h3>
+            <p>Structured choices come from the knowledge store’s assumption model.</p>
+          </div>
+          <div id="assumptionControls" class="assumption-grid"></div>
+        </div>
+
+        <div class="subpanel">
+          <div class="subpanel-header">
+            <h3>Strategic Sliders</h3>
+            <p>These tune priorities across competing goals that do not fit neatly into one categorical choice.</p>
+          </div>
+          <div id="sliderControls" class="slider-grid"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-recommendation">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Panel 2</p>
+            <h2>Recommendation</h2>
+          </div>
+          <p class="panel-copy">
+            This panel synthesizes your scenario into a profile match, a recommended robot family,
+            and a short mission brief.
+          </p>
+        </div>
+
+        <div id="missionBrief" class="mission-brief"></div>
+        <div id="topProfiles" class="profile-stack"></div>
+        <div id="variantCards" class="variant-stack"></div>
+      </section>
+
+      <section class="panel panel-tradeoffs">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Panel 3</p>
+            <h2>Tradeoffs</h2>
+          </div>
+          <p class="panel-copy">
+            See the frontier, the tensions in your scenario, and the easiest counterfactual moves.
+          </p>
+        </div>
+
+        <div class="subpanel">
+          <div class="subpanel-header">
+            <h3>Frontier View</h3>
+            <p>X-axis is evidence maturity, Y-axis is fit to your scenario.</p>
+          </div>
+          <div id="frontierChart" class="chart-shell"></div>
+        </div>
+
+        <div class="subpanel dual-subpanel">
+          <div>
+            <div class="subpanel-header">
+              <h3>Tension Map</h3>
+              <p>Conflicts, ambiguity, and hidden costs in the assumption mix.</p>
+            </div>
+            <div id="tensionList" class="insight-list"></div>
+          </div>
+          <div>
+            <div class="subpanel-header">
+              <h3>Counterfactuals</h3>
+              <p>The smallest scenario changes that unlock a different recommendation.</p>
+            </div>
+            <div id="counterfactualList" class="insight-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-evidence">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Panel 4</p>
+            <h2>Why This Result</h2>
+          </div>
+          <p class="panel-copy">
+            Concrete design consequences, maturity limits, verification gates, and source-backed evidence.
+          </p>
+        </div>
+
+        <div class="subpanel triple-stack">
+          <div>
+            <div class="subpanel-header">
+              <h3>Design Consequences</h3>
+              <p>Combined impact of the matched profile and the leading variant.</p>
+            </div>
+            <div id="consequenceList" class="evidence-list"></div>
+          </div>
+
+          <div>
+            <div class="subpanel-header">
+              <h3>Verification Pressure</h3>
+              <p>What still needs to be proven before the recommendation becomes trustworthy.</p>
+            </div>
+            <div id="verificationList" class="evidence-list"></div>
+          </div>
+
+          <div>
+            <div class="subpanel-header">
+              <h3>Evidence Lens</h3>
+              <p>Representative sources tied to the current recommendation and its changed entities.</p>
+            </div>
+            <div id="evidenceLens" class="evidence-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

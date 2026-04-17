@@ -1,0 +1,16 @@
+.DS_Store
+
+# SQLite/build artifacts
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Generated exports
+knowledge_store/garden_robot_knowledge_export.json
+
+# Common local noise
+*.log
+.playwright-cli/
+output/
+.pages-dist/

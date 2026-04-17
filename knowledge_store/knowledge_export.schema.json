@@ -1,0 +1,845 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/garden-robot-knowledge-export.schema.json",
+  "title": "Garden Robot Knowledge Export",
+  "type": "object",
+  "required": [
+    "subsystems",
+    "sources",
+    "components",
+    "parameters",
+    "options",
+    "claims",
+    "citations",
+    "component_citations",
+    "tags",
+    "entity_tags",
+    "relations",
+    "component_dependencies",
+    "review_findings",
+    "requirements",
+    "requirement_allocations",
+    "component_interfaces",
+    "operating_modes",
+    "operating_mode_components",
+    "power_budget_items",
+    "mass_budget_items",
+    "data_flows",
+    "failure_modes",
+    "verification_requirements",
+    "vendor_options",
+    "procurement_risks",
+    "assumption_dimensions",
+    "assumption_values",
+    "usage_profiles",
+    "usage_profile_assumptions",
+    "usage_profile_impacts",
+    "robot_variants",
+    "variant_assumptions",
+    "variant_profile_fit",
+    "variant_design_changes",
+    "variant_selection_rules",
+    "variant_selection_rule_conditions",
+    "maturity_dimensions",
+    "maturity_assessments"
+  ],
+  "properties": {
+    "subsystems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "url"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "publisher": { "type": ["string", "null"] },
+          "source_type": {
+            "type": ["string", "null"],
+            "enum": ["extension", "product", "documentation", "paper", "government", "news", "blog", "standard", null]
+          },
+          "accessed_date": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subsystem_id", "name", "component_type", "selection_status", "role_summary", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "subsystem_id": { "type": "string" },
+          "name": { "type": "string" },
+          "component_type": { "type": "string" },
+          "selection_status": {
+            "type": "string",
+            "enum": ["required", "chosen", "optional", "alternate"]
+          },
+          "role_summary": { "type": "string" },
+          "description": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subsystem_id", "name", "rationale_summary", "rationale_detail"],
+        "properties": {
+          "id": { "type": "string" },
+          "subsystem_id": { "type": "string" },
+          "name": { "type": "string" },
+          "unit": { "type": ["string", "null"] },
+          "minimum_text": { "type": ["string", "null"] },
+          "recommended_text": { "type": ["string", "null"] },
+          "maximum_text": { "type": ["string", "null"] },
+          "minimum_numeric": { "type": ["number", "null"] },
+          "recommended_low_numeric": { "type": ["number", "null"] },
+          "recommended_high_numeric": { "type": ["number", "null"] },
+          "maximum_numeric": { "type": ["number", "null"] },
+          "rationale_summary": { "type": "string" },
+          "rationale_detail": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["active", "draft", "deprecated"]
+          },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subsystem_id", "name", "category", "status", "attractiveness"],
+        "properties": {
+          "id": { "type": "string" },
+          "subsystem_id": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["chosen", "alternate", "rejected", "minimum_acceptable"]
+          },
+          "attractiveness": { "type": "string" },
+          "rejection_reason": { "type": ["string", "null"] },
+          "details": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "entity_type", "entity_id", "text", "claim_type"],
+        "properties": {
+          "id": { "type": "string" },
+          "entity_type": {
+            "type": "string",
+            "enum": ["parameter", "option", "subsystem", "decision", "component"]
+          },
+          "entity_id": { "type": "string" },
+          "text": { "type": "string" },
+          "claim_type": { "type": "string" },
+          "confidence": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_type", "entity_id", "source_id"],
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": ["parameter", "option", "claim", "subsystem", "review_finding"]
+          },
+          "entity_id": { "type": "string" },
+          "source_id": { "type": "string" },
+          "note": { "type": ["string", "null"] },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "component_citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["component_id", "source_id"],
+        "properties": {
+          "component_id": { "type": "string" },
+          "source_id": { "type": "string" },
+          "note": { "type": ["string", "null"] },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["constraint", "benefit", "design_driver", "maturity"]
+          },
+          "description": { "type": "string" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "entity_tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_type", "entity_id", "tag_id"],
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": ["parameter", "option", "claim", "subsystem", "component"]
+          },
+          "entity_id": { "type": "string" },
+          "tag_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from_type", "from_id", "relation", "to_type", "to_id"],
+        "properties": {
+          "from_type": { "type": "string" },
+          "from_id": { "type": "string" },
+          "relation": {
+            "type": "string",
+            "enum": ["preferred_over", "constrained_by", "balanced_against", "contradicts", "supersedes", "supports_claim"]
+          },
+          "to_type": { "type": "string" },
+          "to_id": { "type": "string" },
+          "note": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "component_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["component_id", "dependency_type", "depends_on_type", "depends_on_id", "criticality", "rationale"],
+        "properties": {
+          "component_id": { "type": "string" },
+          "dependency_type": {
+            "type": "string",
+            "enum": ["requires", "depends_on", "powered_by", "mounted_on", "communicates_with", "uses_data_from", "protected_by", "monitored_by", "feeds", "supports", "constrained_by", "conflicts_with"]
+          },
+          "depends_on_type": {
+            "type": "string",
+            "enum": ["component", "parameter", "subsystem"]
+          },
+          "depends_on_id": { "type": "string" },
+          "criticality": {
+            "type": "string",
+            "enum": ["critical", "important", "optional"]
+          },
+          "rationale": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "review_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "entity_type", "finding_type", "severity", "summary", "detail", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "entity_type": { "type": "string" },
+          "entity_id": { "type": ["string", "null"] },
+          "finding_type": {
+            "type": "string",
+            "enum": ["factual_error", "numerical_inconsistency", "missing_section", "improvement", "counterargument", "additional_finding", "strength"]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "major", "minor", "info"]
+          },
+          "summary": { "type": "string" },
+          "detail": { "type": "string" },
+          "resolution": { "type": ["string", "null"] },
+          "status": {
+            "type": "string",
+            "enum": ["open", "resolved", "wont_fix", "deferred"]
+          },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "category", "statement", "priority", "status", "rationale"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "category": { "type": "string" },
+          "statement": { "type": "string" },
+          "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "status": { "type": "string", "enum": ["draft", "active", "deprecated"] },
+          "rationale": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "requirement_allocations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "requirement_id", "relation_type", "target_type", "target_id"],
+        "properties": {
+          "id": { "type": "integer" },
+          "requirement_id": { "type": "string" },
+          "relation_type": {
+            "type": "string",
+            "enum": ["derived_from", "constrained_by", "satisfied_by", "implemented_by", "verified_by", "supported_by", "risk_to"]
+          },
+          "target_type": {
+            "type": "string",
+            "enum": ["parameter", "option", "component", "source", "review_finding", "operating_mode", "verification_requirement", "vendor_option", "failure_mode", "subsystem", "claim"]
+          },
+          "target_id": { "type": "string" },
+          "note": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "component_interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "component_id", "interface_name", "interface_kind", "direction"],
+        "properties": {
+          "id": { "type": "string" },
+          "component_id": { "type": "string" },
+          "interface_name": { "type": "string" },
+          "interface_kind": { "type": "string", "enum": ["power", "data", "mechanical", "fluid", "safety", "network", "mounting"] },
+          "direction": { "type": "string", "enum": ["input", "output", "bidirectional", "structural"] },
+          "transport_or_medium": { "type": ["string", "null"] },
+          "protocol": { "type": ["string", "null"] },
+          "connector": { "type": ["string", "null"] },
+          "nominal_value": { "type": ["number", "null"] },
+          "max_value": { "type": ["number", "null"] },
+          "unit": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "operating_modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "supervision_level", "description", "enabled_by_default"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "supervision_level": { "type": "string", "enum": ["manual", "teleop", "supervised_autonomy", "autonomous", "safe_state"] },
+          "description": { "type": "string" },
+          "enabled_by_default": { "type": "integer", "enum": [0, 1] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "operating_mode_components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "operating_mode_id", "component_id", "role", "required_state"],
+        "properties": {
+          "id": { "type": "integer" },
+          "operating_mode_id": { "type": "string" },
+          "component_id": { "type": "string" },
+          "role": { "type": "string" },
+          "required_state": { "type": "string", "enum": ["required", "optional", "disabled"] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "power_budget_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "component_id", "average_w"],
+        "properties": {
+          "id": { "type": "string" },
+          "component_id": { "type": "string" },
+          "operating_mode_id": { "type": ["string", "null"] },
+          "average_w": { "type": "number" },
+          "peak_w": { "type": ["number", "null"] },
+          "duty_cycle": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+          "bus_voltage_v": { "type": ["number", "null"] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mass_budget_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "component_id", "mass_kg"],
+        "properties": {
+          "id": { "type": "string" },
+          "component_id": { "type": "string" },
+          "mass_kg": { "type": "number" },
+          "location_zone": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "data_flows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source_component_id", "target_component_id", "flow_name", "data_type", "criticality"],
+        "properties": {
+          "id": { "type": "string" },
+          "source_component_id": { "type": "string" },
+          "target_component_id": { "type": "string" },
+          "flow_name": { "type": "string" },
+          "data_type": { "type": "string" },
+          "transport": { "type": ["string", "null"] },
+          "nominal_rate_hz": { "type": ["number", "null"] },
+          "max_latency_ms": { "type": ["number", "null"] },
+          "criticality": { "type": "string", "enum": ["critical", "important", "optional"] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "failure_modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "component_id", "mode_name", "failure_description", "system_effect", "detection_method", "mitigation", "severity", "occurrence", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "component_id": { "type": "string" },
+          "mode_name": { "type": "string" },
+          "failure_description": { "type": "string" },
+          "system_effect": { "type": "string" },
+          "detection_method": { "type": "string" },
+          "mitigation": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critical", "major", "minor"] },
+          "occurrence": { "type": "string", "enum": ["high", "medium", "low"] },
+          "status": { "type": "string", "enum": ["open", "mitigated", "accepted"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "verification_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "entity_type", "entity_id", "verification_method", "acceptance_criteria", "test_level", "priority", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "entity_type": { "type": "string", "enum": ["requirement", "parameter", "component", "operating_mode", "failure_mode", "option"] },
+          "entity_id": { "type": "string" },
+          "verification_method": { "type": "string", "enum": ["inspection", "analysis", "bench_test", "field_test", "simulation", "review"] },
+          "acceptance_criteria": { "type": "string" },
+          "test_level": { "type": "string", "enum": ["component", "subsystem", "system", "field", "documentation"] },
+          "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "status": { "type": "string", "enum": ["planned", "ready", "blocked", "complete"] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "vendor_options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "component_id", "vendor", "model", "option_status", "price_basis"],
+        "properties": {
+          "id": { "type": "string" },
+          "component_id": { "type": "string" },
+          "vendor": { "type": "string" },
+          "model": { "type": "string" },
+          "sku": { "type": ["string", "null"] },
+          "option_status": { "type": "string", "enum": ["preferred", "alternate", "reference"] },
+          "estimated_cost_usd": { "type": ["number", "null"] },
+          "price_basis": { "type": "string", "enum": ["official_public_price", "quote_required", "engineering_estimate"] },
+          "lead_time_weeks": { "type": ["number", "null"] },
+          "source_id": { "type": ["string", "null"] },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "procurement_risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "vendor_option_id", "risk_level", "summary", "mitigation", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "vendor_option_id": { "type": "string" },
+          "risk_level": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "summary": { "type": "string" },
+          "mitigation": { "type": "string" },
+          "status": { "type": "string", "enum": ["open", "mitigated", "accepted"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assumption_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "why_it_matters"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "why_it_matters": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assumption_values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "dimension_id", "name", "description", "implications_summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "dimension_id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "implications_summary": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "usage_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "scale_band", "fit_class", "description", "primary_value_case"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "scale_band": { "type": "string" },
+          "fit_class": { "type": "string", "enum": ["excellent", "good", "conditional", "poor", "architectural_misfit"] },
+          "description": { "type": "string" },
+          "primary_value_case": { "type": "string" },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "usage_profile_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "usage_profile_id", "assumption_value_id", "emphasis"],
+        "properties": {
+          "id": { "type": "integer" },
+          "usage_profile_id": { "type": "string" },
+          "assumption_value_id": { "type": "string" },
+          "emphasis": { "type": "string", "enum": ["core", "secondary", "contextual"] },
+          "note": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "usage_profile_impacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "usage_profile_id", "target_type", "target_id", "impact_type", "priority", "summary", "rationale"],
+        "properties": {
+          "id": { "type": "integer" },
+          "usage_profile_id": { "type": "string" },
+          "target_type": { "type": "string", "enum": ["parameter", "option", "component", "operating_mode", "requirement", "vendor_option", "subsystem"] },
+          "target_id": { "type": "string" },
+          "impact_type": { "type": "string", "enum": ["increase", "decrease", "tighten", "relax", "add", "remove", "prefer", "avoid", "replace", "gate", "no_change"] },
+          "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "summary": { "type": "string" },
+          "rationale": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "robot_variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "variant_class", "baseline_relation", "description", "architecture_summary", "primary_use_case"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "variant_class": { "type": "string" },
+          "baseline_relation": { "type": "string", "enum": ["baseline", "cost_reduced", "environment_specialized", "ruggedized", "architectural_fork"] },
+          "description": { "type": "string" },
+          "architecture_summary": { "type": "string" },
+          "primary_use_case": { "type": "string" },
+          "notes": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "variant_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "variant_id", "assumption_value_id", "relation_type"],
+        "properties": {
+          "id": { "type": "integer" },
+          "variant_id": { "type": "string" },
+          "assumption_value_id": { "type": "string" },
+          "relation_type": { "type": "string", "enum": ["optimized_for", "compatible_with", "requires_site_support", "poor_fit_for"] },
+          "note": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "variant_profile_fit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "variant_id", "usage_profile_id", "fit_rating", "rationale"],
+        "properties": {
+          "id": { "type": "integer" },
+          "variant_id": { "type": "string" },
+          "usage_profile_id": { "type": "string" },
+          "fit_rating": { "type": "string", "enum": ["primary", "good", "conditional", "poor", "not_recommended"] },
+          "rationale": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "variant_design_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "variant_id", "target_type", "target_id", "change_type", "priority", "summary", "rationale"],
+        "properties": {
+          "id": { "type": "integer" },
+          "variant_id": { "type": "string" },
+          "target_type": { "type": "string", "enum": ["parameter", "option", "component", "operating_mode", "requirement", "vendor_option", "subsystem"] },
+          "target_id": { "type": "string" },
+          "change_type": { "type": "string", "enum": ["increase", "decrease", "tighten", "relax", "add", "remove", "prefer", "avoid", "replace", "retain", "gate"] },
+          "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "summary": { "type": "string" },
+          "rationale": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "variant_selection_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "recommended_variant_id", "rule_kind", "priority", "summary", "rationale", "consequence"],
+        "properties": {
+          "id": { "type": "string" },
+          "recommended_variant_id": { "type": "string" },
+          "baseline_variant_id": { "type": ["string", "null"] },
+          "rule_kind": { "type": "string", "enum": ["select", "fork_from_baseline", "reject_baseline"] },
+          "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "summary": { "type": "string" },
+          "rationale": { "type": "string" },
+          "consequence": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "variant_selection_rule_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rule_id", "target_type", "target_id", "polarity"],
+        "properties": {
+          "id": { "type": "integer" },
+          "rule_id": { "type": "string" },
+          "target_type": { "type": "string", "enum": ["assumption_value", "usage_profile", "variant"] },
+          "target_id": { "type": "string" },
+          "polarity": { "type": "string", "enum": ["must_have", "must_not_have", "prefer"] },
+          "note": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "maturity_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "focus_question", "description", "score_guidance"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "focus_question": { "type": "string" },
+          "description": { "type": "string" },
+          "score_guidance": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "maturity_assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "entity_type", "entity_id", "maturity_dimension_id", "score", "confidence", "rationale"],
+        "properties": {
+          "id": { "type": "integer" },
+          "entity_type": { "type": "string", "enum": ["usage_profile", "variant"] },
+          "entity_id": { "type": "string" },
+          "maturity_dimension_id": { "type": "string" },
+          "score": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+          "rationale": { "type": "string" },
+          "gating_items": { "type": ["string", "null"] },
+          "next_step": { "type": ["string", "null"] },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "metadata": { "type": "object" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
